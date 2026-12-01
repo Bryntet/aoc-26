@@ -67,10 +67,10 @@ pub fn handle(day: Day, overwrite: bool) {
 
     match create_file(&input_path) {
         Ok(_) => {
-            println!("Created empty input file \"{}\"", input_path);
+            println!("Created empty 01.txt file \"{}\"", input_path);
         }
         Err(e) => {
-            eprintln!("Failed to create input file: {e}");
+            eprintln!("Failed to create 01.txt file: {e}");
             process::exit(1);
         }
     }

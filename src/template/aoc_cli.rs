@@ -57,7 +57,7 @@ pub fn download(day: Day) -> Result<Output, AocCommandError> {
         "download",
         &[
             "--overwrite".into(),
-            "--input-file".into(),
+            "--01.txt-file".into(),
             input_path.to_string(),
             "--puzzle-file".into(),
             puzzle_path.to_string(),
@@ -67,7 +67,7 @@ pub fn download(day: Day) -> Result<Output, AocCommandError> {
 
     let output = call_aoc_cli(&args)?;
     println!("---");
-    println!("🎄 Successfully wrote input to \"{}\".", input_path);
+    println!("🎄 Successfully wrote 01.txt to \"{}\".", input_path);
     println!("🎄 Successfully wrote puzzle to \"{}\".", puzzle_path);
     Ok(output)
 }

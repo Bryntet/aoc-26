@@ -151,7 +151,7 @@ fn submit_result<T: Display>(
         Ok(Some(part_submit)) => part_submit,
         Ok(None) => return None,
         Err(_) => {
-            eprintln!("Unexpected command-line input. Format: cargo solve 1 --submit 1");
+            eprintln!("Unexpected command-line 01.txt. Format: cargo solve 1 --submit 1");
             process::exit(1);
         }
     };
