@@ -1,12 +1,11 @@
 use std::collections::HashMap;
-use std::ops::Deref;
 
 advent_of_code::solution!(2);
 
 pub fn part_one(input: &str) -> Option<u64> {
     let program = Program::new(input);
 
-    Some(program.compute_whole_distance()as u64)
+    Some(program.compute_whole_distance() as u64)
 }
 
 #[derive(Debug)]
@@ -14,7 +13,13 @@ struct Program(pub Vec<Colour>);
 
 impl Program {
     fn new(input: &str) -> Self {
-        Self(input.trim().chars().map(|c| Colour::from_char(c).unwrap()).collect())
+        Self(
+            input
+                .trim()
+                .chars()
+                .map(|c| Colour::from_char(c).unwrap())
+                .collect(),
+        )
     }
 
     fn compute_whole_distance(&self) -> usize {
@@ -26,16 +31,17 @@ impl Program {
         }
         distance_travelled
     }
-
 }
 pub fn part_two(input: &str) -> Option<u64> {
     let program = Program::new(input);
 
-
     let mut occurance = HashMap::new();
     let mut colours = Vec::with_capacity(program.0.len());
     for colour in program.0 {
-        occurance.entry(colour).and_modify(|c| *c += 1).or_insert(1usize);
+        occurance
+            .entry(colour)
+            .and_modify(|c| *c += 1)
+            .or_insert(1usize);
     }
 
     add_that_amount(&mut colours, &occurance, Colour::Red);
@@ -45,13 +51,11 @@ pub fn part_two(input: &str) -> Option<u64> {
     add_that_amount(&mut colours, &occurance, Colour::Yellow);
     add_that_amount(&mut colours, &occurance, Colour::Orange);
 
-
     Some(Program(colours).compute_whole_distance() as u64)
 }
-fn add_that_amount(instructions: &mut Vec<Colour>, map: &HashMap<Colour, usize>, colour: Colour)  {
-    let num = map.get(&colour).map(|num|*num).unwrap_or_default();
+fn add_that_amount(instructions: &mut Vec<Colour>, map: &HashMap<Colour, usize>, colour: Colour) {
+    let num = map.get(&colour).map(|num| *num).unwrap_or_default();
     instructions.append(&mut vec![colour; num]);
-
 }
 
 #[derive(Default, Clone, Copy, Eq, PartialEq, Hash, Debug, Ord, PartialOrd)]
@@ -66,7 +70,6 @@ enum Colour {
     Violet,
 }
 
-
 impl Colour {
     const fn from_char(c: char) -> Option<Self> {
         match c {
@@ -76,7 +79,7 @@ impl Colour {
             'g' => Some(Colour::Green),
             'b' => Some(Colour::Blue),
             'v' => Some(Colour::Violet),
-            _ => None
+            _ => None,
         }
     }
 
@@ -96,26 +99,32 @@ impl Colour {
 
 #[cfg(test)]
 mod tests {
-    use itertools::Itertools;
     use super::*;
+    use itertools::Itertools;
 
     #[test]
     fn test_part_one() {
         let input = &advent_of_code::template::read_file("examples", DAY);
 
         for line in input.lines() {
-
             let result = dbg!(part_one(line));
         }
     }
 
     fn brute_force(input: &str) -> u64 {
-
-        let things = input.chars().permutations(input.len()).map(|s|{
-            let s = String::from_iter(s.into_iter());
-            (part_one(&s), s)
-        }).collect_vec();
-        things.into_iter().max_by(|(val, _), (val2, _)| val.unwrap_or_default().cmp(&val2.unwrap_or_default())).and_then(|(val,_)|val).unwrap()
+        let things = input
+            .chars()
+            .permutations(input.len())
+            .map(|s| {
+                let s = String::from_iter(s.into_iter());
+                (part_one(&s), s)
+            })
+            .collect_vec();
+        things
+            .into_iter()
+            .max_by(|(val, _), (val2, _)| val.unwrap_or_default().cmp(&val2.unwrap_or_default()))
+            .and_then(|(val, _)| val)
+            .unwrap()
     }
 
     #[test]
